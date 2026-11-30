@@ -1,0 +1,1677 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DreamNest | Find Your Dream Home</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #183c32;
+    --secondary: #d9a76c;
+    --light: #f6f5f0;
+    --dark: #222;
+    --white: #fff;
+    --muted: #777;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--dark);
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 5px;
+    background: var(--primary);
+    color: white;
+    cursor: pointer;
+    transition: .3s;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background: #285746;
+    transform: translateY(-3px);
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+.tag {
+    color: var(--secondary);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: white;
+    box-shadow: 0 2px 15px #00000008;
+}
+
+.navbar {
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--secondary);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-links a {
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--secondary);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 27px;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    background:
+        linearlinear-gradient(90deg, #122c25dd, #122c2544),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90');
+    background-image:
+        linear-gradient(90deg, #102a23e8 0%, #102a2380 55%, #102a2310 100%),
+        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=90');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    color: white;
+}
+
+.hero-content {
+    max-width: 670px;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 67px;
+    line-height: 1.16;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #e6b87d;
+}
+
+.hero p {
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+    color: #e3e3e3;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-gold {
+    background: var(--secondary);
+    color: #172d24;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--primary);
+}
+
+/* SEARCH BOX */
+
+.search-section {
+    margin-top: -55px;
+    position: relative;
+    z-index: 10;
+}
+
+.search-box {
+    background: white;
+    box-shadow: 0 15px 45px #00000015;
+    padding: 28px;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+    gap: 18px;
+    align-items: end;
+}
+
+.search-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.search-field input,
+.search-field select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e6e6e6;
+    outline: none;
+    border-radius: 5px;
+    background: white;
+}
+
+.search-field input:focus,
+.search-field select:focus {
+    border-color: var(--secondary);
+}
+
+.search-box .btn {
+    height: 46px;
+}
+
+/* ABOUT */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.about-images {
+    position: relative;
+}
+
+.about-main-img {
+    height: 480px;
+    border-radius: 8px;
+}
+
+.about-small-img {
+    position: absolute;
+    width: 48%;
+    height: 220px;
+    bottom: -35px;
+    right: -20px;
+    border: 8px solid white;
+    border-radius: 8px;
+}
+
+.about-content p {
+    line-height: 1.9;
+    color: var(--muted);
+    margin: 20px 0;
+}
+
+.stats {
+    display: flex;
+    gap: 30px;
+    margin: 30px 0;
+    flex-wrap: wrap;
+}
+
+.stat h3 {
+    color: var(--primary);
+    font-size: 32px;
+    font-family: 'Playfair Display', serif;
+}
+
+.stat p {
+    font-size: 13px;
+    margin: 5px 0;
+}
+
+/* PROPERTIES */
+
+.properties {
+    background: var(--light);
+}
+
+.property-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 35px;
+}
+
+.filter-btn {
+    padding: 11px 20px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.property-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 26px;
+}
+
+.property-card {
+    background: white;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.property-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #00000012;
+}
+
+.property-image {
+    height: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.property-image img {
+    height: 100%;
+    transition: .5s;
+}
+
+.property-card:hover .property-image img {
+    transform: scale(1.06);
+}
+
+.property-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: var(--secondary);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 8px 13px;
+    border-radius: 3px;
+}
+
+.favorite {
+    position: absolute;
+    right: 16px;
+    top: 15px;
+    width: 37px;
+    height: 37px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.favorite.liked {
+    color: red;
+}
+
+.property-details {
+    padding: 22px;
+}
+
+.property-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.location {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 16px;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 17px;
+}
+
+.features {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #eee;
+    padding-top: 16px;
+    color: #666;
+    font-size: 13px;
+}
+
+.card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.details-btn {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid var(--primary);
+    padding: 9px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.details-btn:hover {
+    background: var(--primary);
+    color: white;
+}
+
+.no-results {
+    text-align: center;
+    padding: 50px;
+    display: none;
+    grid-column: 1/-1;
+}
+
+/* SERVICES */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.service-card {
+    border: 1px solid #eee;
+    padding: 35px 28px;
+    border-radius: 8px;
+    transition: .3s;
+}
+
+.service-card:hover {
+    background: var(--primary);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+.service-card:hover p {
+    color: #d7e0db;
+}
+
+/* BANNER */
+
+.cta {
+    background:
+    linear-gradient(#16382dd9, #16382dd9),
+    url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=85');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.cta h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 45px;
+    max-width: 750px;
+    margin: 0 auto 20px;
+}
+
+.cta p {
+    color: #ddd;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* TEAM */
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.team-card {
+    text-align: center;
+}
+
+.team-card img {
+    height: 330px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+}
+
+.team-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.team-card p {
+    color: var(--secondary);
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* TESTIMONIAL */
+
+.testimonials {
+    background: var(--light);
+}
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.review {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+}
+
+.stars {
+    color: #d9a76c;
+    margin-bottom: 18px;
+}
+
+.review p {
+    line-height: 1.8;
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.reviewer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.reviewer img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+}
+
+.reviewer h4 {
+    font-size: 14px;
+}
+
+.reviewer span {
+    font-size: 12px;
+    color: #999;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 50px;
+}
+
+.contact-info {
+    background: var(--primary);
+    color: white;
+    padding: 38px;
+    border-radius: 8px;
+}
+
+.contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    color: #d7e0db;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 26px;
+}
+
+.contact-item {
+    margin: 22px 0;
+}
+
+.contact-item h4 {
+    color: var(--secondary);
+    margin-bottom: 8px;
+}
+
+.contact-item p {
+    margin: 0;
+}
+
+.contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea,
+.contact-form select {
+    width: 100%;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 5px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus,
+.contact-form select:focus {
+    border-color: var(--secondary);
+}
+
+.full {
+    grid-column: 1/-1;
+}
+
+.contact-form textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* FOOTER */
+
+footer {
+    background: #122820;
+    color: white;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: 35px;
+    margin-bottom: 40px;
+}
+
+.footer-grid h3 {
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 20px;
+}
+
+.footer-grid p {
+    color: #b8c4bd;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin: 12px 0;
+    color: #b8c4bd;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: var(--secondary);
+}
+
+.newsletter {
+    display: flex;
+    margin-top: 18px;
+}
+
+.newsletter input {
+    min-width: 0;
+    width: 100%;
+    padding: 12px;
+    border: none;
+}
+
+.newsletter button {
+    padding: 12px 16px;
+    background: var(--secondary);
+    border: none;
+    cursor: pointer;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid #ffffff18;
+    color: #b8c4bd;
+    font-size: 13px;
+}
+
+/* BACK TO TOP */
+
+#topBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--secondary);
+    color: white;
+    width: 45px;
+    height: 45px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    z-index: 100;
+    font-size: 20px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    inset: 0;
+    background: #0009;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    padding: 35px;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 10px;
+    position: relative;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-content h2 {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    line-height: 1.8;
+    color: #666;
+}
+
+.close-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 26px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .search-box {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .property-grid,
+    .services-grid,
+    .testimonial-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 55px;
+    }
+}
+
+@media(max-width:700px) {
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        gap: 0;
+        padding: 15px 5%;
+        box-shadow: 0 10px 20px #00000010;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links li {
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+        width: 100%;
+    }
+
+    .hero {
+        min-height: 570px;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .search-box {
+        grid-template-columns: 1fr;
+        padding: 22px;
+    }
+
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-main-img {
+        height: 350px;
+    }
+
+    .about-small-img {
+        height: 150px;
+        right: -5px;
+    }
+
+    .property-grid,
+    .services-grid,
+    .team-grid,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 65px 0;
+    }
+
+    .section-title {
+        font-size: 34px;
+    }
+
+    .cta h2 {
+        font-size: 34px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="container navbar">
+        <a href="#" class="logo">Dream<span>Nest.</span></a>
+
+        <button class="menu-btn" id="menuBtn">☰</button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <a href="#contact" class="btn nav-contact">Contact Us</a>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-content reveal">
+        <div class="tag">Find Your Perfect Place</div>
+        <h1>Discover a Home <span>Made For You.</span></h1>
+        <p>
+            Explore beautiful homes, modern apartments and luxury properties.
+            Let us help you find a place where your dreams become reality.
+        </p>
+        <div class="hero-buttons">
+            <a href="#properties" class="btn btn-gold">Explore Properties</a>
+            <a href="#about" class="btn btn-outline">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- SEARCH -->
+<div class="container search-section reveal">
+    <div class="search-box">
+        <div class="search-field">
+            <label>LOCATION</label>
+            <input type="text" id="searchLocation" placeholder="City or area">
+        </div>
+
+        <div class="search-field">
+            <label>PROPERTY TYPE</label>
+            <select id="searchType">
+                <option value="all">All Types</option>
+                <option value="house">House</option>
+                <option value="apartment">Apartment</option>
+                <option value="villa">Villa</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label>BEDROOMS</label>
+            <select id="searchBeds">
+                <option value="0">Any</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+                <option value="5">5+</option>
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label>PRICE RANGE</label>
+            <select id="searchPrice">
+                <option value="all">Any Price</option>
+                <option value="10000000">Under 1 Crore</option>
+                <option value="25000000">Under 2.5 Crore</option>
+                <option value="50000000">Under 5 Crore</option>
+            </select>
+        </div>
+
+        <button class="btn" id="searchBtn">Search</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <div class="container about-grid">
+        <div class="about-images reveal">
+            <img class="about-main-img"
+                 src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85"
+                 alt="Beautiful modern home">
+            <img class="about-small-img"
+                 src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=600&q=80"
+                 alt="Modern house interior">
+        </div>
+
+        <div class="about-content reveal">
+            <div class="tag">About DreamNest</div>
+            <h2 class="section-title">We Help You Find Your Happy Place</h2>
+            <p>
+                DreamNest is a property platform created to make finding your
+                dream home simple, comfortable and exciting.
+                We believe that every family deserves a home that matches
+                their lifestyle, needs and dreams.
+            </p>
+            <p>
+                From beautiful family homes to luxury villas and apartments,
+                our team helps you discover the right property with confidence.
+            </p>
+
+            <div class="stats">
+                <div class="stat">
+                    <h3>850+</h3>
+                    <p>Properties Listed</p>
+                </div>
+                <div class="stat">
+                    <h3>500+</h3>
+                    <p>Happy Families</p>
+                </div>
+                <div class="stat">
+                    <h3>10+</h3>
+                    <p>Years Experience</p>
+                </div>
+            </div>
+
+            <a href="#services" class="btn">Discover Our Services</a>
+        </div>
+    </div>
+</section>
+
+<!-- PROPERTIES -->
+<section class="section properties" id="properties">
+    <div class="container">
+        <div class="property-header reveal">
+            <div>
+                <div class="tag">Our Property Collection</div>
+                <h2 class="section-title">Featured Properties</h2>
+                <p class="section-subtitle">
+                    Discover handpicked properties for every lifestyle.
+                </p>
+            </div>
+        </div>
+
+        <div class="filters reveal">
+            <button class="filter-btn active" data-filter="all">All Properties</button>
+            <button class="filter-btn" data-filter="house">Houses</button>
+            <button class="filter-btn" data-filter="apartment">Apartments</button>
+            <button class="filter-btn" data-filter="villa">Villas</button>
+        </div>
+
+        <div class="property-grid" id="propertyGrid">
+
+            <!-- CARD 1 -->
+            <article class="property-card reveal"
+                data-type="house" data-location="lahore dha"
+                data-beds="4" data-price="28000000">
+                <div class="property-image">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Modern family house">
+                    <span class="property-badge">For Sale</span>
+                    <button class="favorite" title="Add to favorites">♡</button>
+                </div>
+                <div class="property-details">
+                    <h3>Modern Family House</h3>
+                    <div class="location">📍 DHA Lahore, Pakistan</div>
+                    <div class="price">PKR 2.8 Crore</div>
+                    <div class="features">
+                        <span>🛏 4 Beds</span><span>🛁 3 Baths</span><span>📐 10 Marla</span>
+                    </div>
+                    <div class="card-bottom">
+                        <span>House</span>
+                        <button class="details-btn" data-name="Modern Family House" data-price="PKR 2.8 Crore" data-location="DHA Lahore" data-info="A beautiful modern family home with a spacious living room, elegant bedrooms, garden and modern kitchen.">View Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="property-card reveal"
+                data-type="villa" data-location="islamabad bahria"
+                data-beds="5" data-price="45000000">
+                <div class="property-image">
+                    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80" alt="Luxury villa">
+                    <span class="property-badge">Luxury</span>
+                    <button class="favorite" title="Add to favorites">♡</button>
+                </div>
+                <div class="property-details">
+                    <h3>Luxury Garden Villa</h3>
+                    <div class="location">📍 Bahria Town, Islamabad</div>
+                    <div class="price">PKR 4.5 Crore</div>
+                    <div class="features">
+                        <span>🛏 5 Beds</span><span>🛁 5 Baths</span><span>📐 1 Kanal</span>
+                    </div>
+                    <div class="card-bottom">
+                <span>Villa</span>
+                <button class="details-btn" data-name="Luxury Garden Villa" data-price="PKR 4.5 Crore" data-location="Bahria Town Islamabad" data-info="An elegant villa with spacious rooms, landscaped garden, luxury interior and a peaceful neighborhood.">View Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="property-card reveal"
+                data-type="apartment" data-location="karachi clifton"
+                data-beds="3" data-price="15000000">
+                <div class="property-image">
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80" alt="Modern apartment">
+                    <span class="property-badge">Popular</span>
+                    <button class="favorite" title="Add to favorites">♡</button>
+                </div>
+                <div class="property-details">
+                    <h3>City View Apartment</h3>
+            <div class="location">📍 Clifton, Karachi</div>
+            <div class="price">PKR 1.5 Crore</div>
+            <div class="features">
+                <span>🛏 3 Beds</span><span>🛁 2 Baths</span><span>📐 1800 Sqft</span>
+            </div>
+            <div class="card-bottom">
+                <span>Apartment</span>
+                <button class="details-btn" data-name="City View Apartment" data-price="PKR 1.5 Crore" data-location="Clifton Karachi" data-info="A stylish apartment featuring panoramic city views, modern kitchen, open living space and secure parking.">View Details</button>
+            </div>
+        </div>
+    </article>
+
+    <!-- CARD 4 -->
+    <article class="property-card reveal"
+        data-type="house" data-location="lahore johar town"
+        data-beds="3" data-price="12000000">
+        <div class="property-image">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80" alt="Cozy home">
+            <span class="property-badge">New Listing</span>
+            <button class="favorite" title="Add to favorites">♡</button>
+        </div>
+        <div class="property-details">
+            <h3>Cozy Urban Home</h3>
+            <div class="location">📍 Johar Town, Lahore</div>
+            <div class="price">PKR 1.2 Crore</div>
+            <div class="features">
+                <span>🛏 3 Beds</span><span>🛁 3 Baths</span><span>📐 5 Marla</span>
+            </div>
+            <div class="card-bottom">
+                <span>House</span>
+                <button class="details-btn" data-name="Cozy Urban Home" data-price="PKR 1.2 Crore" data-location="Johar Town Lahore" data-info="A cozy and practical urban home with comfortable bedrooms, a modern kitchen and a lovely family area.">View Details</button>
+            </div>
+        </div>
+    </article>
+
+    <!-- CARD 5 -->
+    <article class="property-card reveal"
+        data-type="villa" data-location="murree"
+        data-beds="4" data-price="32000000">
+        <div class="property-image">
+            <img src="https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?auto=format&fit=crop&w=800&q=80" alt="Mountain villa">
+            <span class="property-badge">Nature Living</span>
+            <button class="favorite" title="Add to favorites">♡</button>
+        </div>
+        <div class="property-details">
+            <h3>Mountain View Villa</h3>
+            <div class="location">📍 Murree, Pakistan</div>
+            <div class="price">PKR 3.2 Crore</div>
+            <div class="features">
+                <span>🛏 4 Beds</span><span>🛁 4 Baths</span><span>📐 12 Marla</span>
+            </div>
+            <div class="card-bottom">
+                <span>Villa</span>
+                <button class="details-btn" data-name="Mountain View Villa" data-price="PKR 3.2 Crore" data-location="Murree" data-info="A relaxing mountain property with spacious interiors, nature views, a private outdoor area and cozy living spaces.">View Details</button>
+            </div>
+        </div>
+    </article>
+
+    <!-- CARD 6 -->
+    <article class="property-card reveal"
+        data-type="apartment" data-location="islamabad f"
+        data-beds="2" data-price="8500000">
+        <div class="property-image">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80" alt="Apartment interior">
+            <span class="property-badge">Best Value</span>
+            <button class="favorite" title="Add to favorites">♡</button>
+        </div>
+        <div class="property-details">
+            <h3>Elegant Living Apartment</h3>
+            <div class="location">📍 F-11, Islamabad</div>
+            <div class="price">PKR 85 Lakh</div>
+            <div class="features">
+                <span>🛏 2 Beds</span><span>🛁 2 Baths</span><span>📐 1200 Sqft</span>
+            </div>
+            <div class="card-bottom">
+                <span>Apartment</span>
+                <button class="details-btn" data-name="Elegant Living Apartment" data-price="PKR 85 Lakh" data-location="F-11 Islamabad" data-info="A compact and elegant apartment with bright interiors, comfortable bedrooms, a stylish kitchen and modern facilities.">View Details</button>
+            </div>
+        </div>
+    </article>
+
+    <div class="no-results" id="noResults">
+        <h3>No properties found!</h3>
+        <p>Try changing your search or filter options.</p>
+    </div>
+
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+<div class="container">
+<div class="tag">What We Offer</div>
+<h2 class="section-title">Our Professional Services</h2>
+<p class="section-subtitle">Everything you need to find, buy, sell or rent a property.</p>
+
+<div class="services-grid">
+    <div class="service-card reveal">
+        <div class="service-icon">🏠</div>
+        <h3>Property Buying</h3>
+        <p>Discover the best homes, apartments and properties according to your needs, budget and lifestyle.</p>
+    </div>
+
+    <div class="service-card reveal">
+        <div class="service-icon">🔑</div>
+        <h3>Property Renting</h3>
+        <p>Find comfortable rental homes and apartments in your favorite areas with an easy search experience.</p>
+    </div>
+
+    <div class="service-card reveal">
+        <div class="service-icon">📈</div>
+        <h3>Property Selling</h3>
+        <p>Showcase your property to potential buyers and get professional assistance throughout the process.</p>
+    </div>
+
+    <div class="service-card reveal">
+        <div class="service-icon">💼</div>
+        <h3>Investment Advice</h3>
+        <p>Explore property opportunities and learn about areas that match your investment goals.</p>
+    </div>
+
+    <div class="service-card reveal">
+        <div class="service-icon">📋</div>
+        <h3>Property Consultation</h3>
+        <p>Get guidance about choosing the right property, location, facilities and documentation.</p>
+    </div>
+
+    <div class="service-card reveal">
+        <div class="service-icon">🤝</div>
+        <h3>Customer Support</h3>
+        <p>Our team is here to help you throughout your property search and answer your questions.</p>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+<div class="container reveal">
+    <h2>Ready to Find Your Dream Home?</h2>
+    <p>Your next chapter starts with the right home. Let's discover it together.</p>
+    <a href="#contact" class="btn btn-gold">Get In Touch Today</a>
+</div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team">
+<div class="container">
+<div class="tag">Meet Our Experts</div>
+<h2 class="section-title">Our Dedicated Team</h2>
+<p class="section-subtitle">Friendly professionals ready to help you find your perfect property.</p>
+
+<div class="team-grid">
+    <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=700&q=80" alt="Property consultant">
+        <h3>Ahmed Khan</h3>
+        <p>Property Consultant</p>
+    </div>
+
+    <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=700&q=80" alt="Real estate advisor">
+        <h3>Sarah Ahmed</h3>
+        <p>Real Estate Advisor</p>
+    </div>
+
+    <div class="team-card reveal">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=700&q=80" alt="Property specialist">
+        <h3>Ali Hassan</h3>
+        <p>Property Specialist</p>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+<div class="container">
+<div class="tag">Happy Clients</div>
+<h2 class="section-title">What Our Clients Say</h2>
+<p class="section-subtitle">Stories from people who found their place with us.</p>
+
+<div class="testimonial-grid">
+    <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The team made finding a home so easy. They understood our needs and helped us discover a beautiful house for our family."</p>
+        <div class="reviewer">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Client">
+            <div>
+                <h4>Hina Malik</h4>
+                <span>Home Buyer</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Excellent service, professional communication and a wonderful experience. I would definitely recommend DreamNest."</p>
+        <div class="reviewer">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Client">
+            <div>
+                <h4>Usman Tariq</h4>
+                <span>Property Investor</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="review reveal">
+        <div class="stars">★★★★★</div>
+        <p>"We found a lovely apartment in our preferred area. The process was smooth and the support was helpful at every step."</p>
+        <div class="reviewer">
+            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Client">
+            <div>
+                <h4>Ayesha Noor</h4>
+                <span>Apartment Buyer</span>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+<div class="container">
+<div class="tag">Contact Us</div>
+<h2 class="section-title">Let's Find Your New Home</h2>
+<p class="section-subtitle">Have questions or want to book a visit? Send us a message.</p>
+
+<div class="contact-grid">
+    <div class="contact-info reveal">
+        <h3>Get In Touch</h3>
+        <p>We would love to hear from you. Reach out and let us help you find your perfect property.</p>
+
+        <div class="contact-item">
+            <h4>📍 Our Location</h4>
+            <p>Real Estate Office, Lahore, Pakistan</p>
+        </div>
+
+        <div class="contact-item">
+            <h4>📞 Phone Number</h4>
+            <p>+92 300 1234567</p>
+        </div>
+
+        <div class="contact-item">
+            <h4>✉ Email Address</h4>
+            <p>info@dreamnest.com</p>
+        </div>
+
+        <div class="contact-item">
+            <h4>🕒 Office Hours</h4>
+            <p>Monday - Saturday<br>9:00 AM - 6:00 PM</p>
+        </div>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm">
+        <input type="text" placeholder="Your Full Name" required>
+        <input type="email" placeholder="Your Email Address" required>
+        <input type="tel" placeholder="Phone Number">
+        <select required>
+            <option value="">Select Service</option>
+            <option>Buying a Property</option>
+            <option>Renting a Property</option>
+            <option>Selling a Property</option>
+            <option>Investment Advice</option>
+            <option>Other</option>
+        </select>
+        <textarea class="full" placeholder="Write your message here..." required></textarea>
+        <button class="btn full" type="submit">Send Message ✉</button>
+    </form>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+    <div>
+        <h3 class="logo">Dream<span>Nest.</span></h3>
+        <p>Helping people find beautiful places to live, grow and create memories. Your dream home is just a step away.</p>
+    </div>
+
+    <div>
+        <h3>Quick Links</h3>
+        <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#services">Our Services</a></li>
+        </ul>
+    </div>
+
+    <div>
+        <h3>Explore</h3>
+        <ul class="footer-links">
+            <li><a href="#properties">Houses</a></li>
+            <li><a href="#properties">Apartments</a></li>
+            <li><a href="#properties">Luxury Villas</a></li>
+            <li><a href="#contact">Property Consultation</a></li>
+        </ul>
+    </div>
+
+    <div>
+        <h3>Newsletter</h3>
+        <p>Subscribe to receive updates about new properties.</p>
+        <form class="newsletter" id="newsletter">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">➜</button>
+        </form>
+    </div>
+</div>
+
+<div class="copyright">
+    © 2026 DreamNest Real Estate. All Rights Reserved.
+    <br><br>
+    Designed with ♥ for your dream home.
+</div>
+</div>
+</footer>
+
+<!-- PROPERTY MODAL -->
+<div class="modal" id="propertyModal">
+<div class="modal-content">
+    <button class="close-modal" id="closeModal">×</button>
+    <div class="tag">Property Details</div>
+    <h2 id="modalTitle">Property Name</h2>
+    <h3 id="modalPrice" style="color:#183c32;margin-bottom:15px;"></h3>
+    <p id="modalLocation" style="margin-bottom:15px;"></p>
+    <p id="modalInfo"></p>
+    <br>
+    <a href="#contact" class="btn" id="modalContact">Contact About This Property</a>
+</div>
+</div>
+
+<button id="topBtn" title="Back to top">↑</button>
+
+<script>
+// MOBILE MENU
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+    navLinks.classList.toggle("show");
+    menuBtn.textContent = navLinks.classList.contains("show") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("show");
+        menuBtn.textContent = "☰";
+    });
+});
+
+// PROPERTY FILTER
+const filterButtons = document.querySelectorAll(".filter-btn");
+const propertyCards = document.querySelectorAll(".property-card");
+const noResults = document.getElementById("noResults");
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        filterButtons.forEach(btn => btn.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+        let count = 0;
+
+        propertyCards.forEach(card => {
+            const match = filter === "all" || card.dataset.type === filter;
+            card.style.display = match ? "" : "none";
+            if (match) count++;
+        });
+
+        noResults.style.display = count === 0 ? "block" : "none";
+    });
+});
+
+// SEARCH FUNCTION
+document.getElementById("searchBtn").addEventListener("click", searchProperties);
+
+function searchProperties() {
+    const location = document.getElementById("searchLocation").value.toLowerCase().trim();
+    const type = document.getElementById("searchType").value;
+    const beds = Number(document.getElementById("searchBeds").value);
+    const maxPrice = document.getElementById("searchPrice").value;
+
+    filterButtons.forEach(btn => btn.classList.remove("active"));
+
+    let count = 0;
+
+    propertyCards.forEach(card => {
+        const cardLocation = card.dataset.location.toLowerCase();
+        const cardType = card.dataset.type;
+        const cardBeds = Number(card.dataset.beds);
+        const cardPrice = Number(card.dataset.price);
+
+        const locationMatch = !location || cardLocation.includes(location);
+        const typeMatch = type === "all" || cardType === type;
+        const bedsMatch = beds === 0 || cardBeds >= beds;
+        const priceMatch = maxPrice === "all" || cardPrice <= Number(maxPrice);
+
+        const show = locationMatch && typeMatch && bedsMatch && priceMatch;
+
+        card.style.display = show ? "" : "none";
+        if (show) count++;
+    });
+
+    noResults.style.display = count === 0 ? "block" : "none";
+    document.getElementById("properties").scrollIntoView({behavior: "smooth"});
+}
+
+// ENTER KEY SEARCH
+document.querySelectorAll("#searchLocation").forEach(input => {
+    input.addEventListener("keydown", e => {
+        if(e.key === "Enter") searchProperties();
+    });
+});
+
+// FAVORITES
+document.querySelectorAll(".favorite").forEach(button => {
+    button.addEventListener("click", () => {
+        button.classList.toggle("liked");
+        button.textContent = button.classList.contains("liked") ? "♥" : "♡";
+    });
+});
+
+// PROPERTY DETAILS MODAL
+const modal = document.getElementById("propertyModal");
+
+document.querySelectorAll(".details-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.getElementById("modalTitle").textContent = button.dataset.name;
+        document.getElementById("modalPrice").textContent = button.dataset.price;
+        document.getElementById("modalLocation").textContent = "📍 " + button.dataset.location;
+        document.getElementById("modalInfo").textContent = button.dataset.info;
+
+        modal.style.display = "flex";
+    });
+});
+
+document.getElementById("closeModal").addEventListener("click", () => {
+    modal.style.display = "none";
+});
+
+modal.addEventListener("click", e => {
+    if(e.target === modal) modal.style.display = "none";
+});
+
+document.getElementById("modalContact").addEventListener("click", () => {
+    modal.style.display = "none";
+});
+
+// CONTACT FORM
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("Thank you! Your message has been received. Our team will contact you soon.");
+    this.reset();
+});
+
+// NEWSLETTER
+document.getElementById("newsletter").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    alert("Thank you for subscribing to DreamNest Newsletter!");
+    this.reset();
+});
+
+// SCROLL REVEAL ANIMATION
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// BACK TO TOP
+const topBtn = document.getElementById("topBtn");
+
+window.addEventListener("scroll", () => {
+    topBtn.style.display = window.scrollY > 500 ? "block" : "none";
+});
+
+topBtn.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+// NAV ACTIVE LINK
+const sections = document.querySelectorAll("section[id]");
+
+window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+        if(window.scrollY >= section.offsetTop - 150) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+        link.style.color = "";
+        if(link.getAttribute("href") === "#" + current) {
+            link.style.color = "#d9a76c";
+        }
+    });
+});
+
+// ESC KEY CLOSE MODAL
+document.addEventListener("keydown", e => {
+    if(e.key === "Escape") {
+        modal.style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
